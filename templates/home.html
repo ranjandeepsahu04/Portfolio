@@ -1,0 +1,481 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}{{ about.name|default:"Ranjandeep Sahu" }} — Data Scientist & Django Developer{% endblock %}
+
+{% block meta_description %}Portfolio of {{ about.name|default:"Ranjandeep Sahu" }}, {{ about.title|default:"Data
+Scientist & Django Learner" }}. Explore projects, skills, and achievements.{% endblock %}
+
+{% block content %}
+<!-- Hero Section -->
+<section class="hero" id="home">
+    <div class="hero-grid-bg"></div>
+    <!-- Floating Particles -->
+    <div class="hero-particles" id="heroParticles"></div>
+    <div class="container">
+        <div class="hero-inner">
+            <!-- Left: Content -->
+            <div class="hero-content">
+                <div class="hero-badge">
+                    <span class="dot"></span>
+                    Available for opportunities
+                </div>
+
+                <h1 class="hero-title">
+                    Hi, I'm <span class="gradient-text">{{ about.name|default:"Ranjandeep Sahu" }}</span>
+                </h1>
+
+                <p class="hero-subtitle">
+                    <span class="typewriter-text" id="typewriterText">{{ about.title|default:"Data Scientist & Django Learner" }}</span><span class="typewriter-cursor"></span>
+                </p>
+
+                <p class="hero-description">{% if about and about.bio %}{{ about.bio|truncatechars:200 }}{% else %}I
+                    transform data into insights and build beautiful web applications with Python, Django and data science.
+                    Passionate about clean code and great user experiences.{% endif %}</p>
+
+                <div class="hero-buttons">
+                    <a href="#projects" class="btn btn-primary" id="hero-view-work">
+                        <i class="fas fa-search"></i> View My Work
+                    </a>
+                    <a href="#contact" class="btn btn-outline" id="hero-contact">
+                        <i class="fas fa-paper-plane"></i> Get In Touch
+                    </a>
+                    {% if about.resume_file %}
+                    <a href="{% url 'resume_view' %}" class="btn btn-accent" target="_blank" id="hero-resume-view">
+                        <i class="fas fa-eye"></i> View Resume
+                    </a>
+                    {% endif %}
+                </div>
+
+                <style>
+                    .hero-social-link:hover {
+                        border-color: var(--accent) !important;
+                        box-shadow: 0 0 25px rgba(6, 214, 160, 0.6) !important;
+                        transform: translateY(-3px);
+                        color: var(--accent) !important;
+                    }
+                    .stat-card:hover {
+                        border-color: rgba(124, 58, 237, 0.5) !important;
+                        transform: translateY(-5px);
+                        box-shadow: var(--shadow-glow) !important;
+                    }
+                </style>
+                <div class="hero-socials" style="display: flex; gap: 1rem; margin-top: 2rem;">
+                    <a href="mailto:{{ about.email|default:'sdeepranjan13@gmail.com' }}" class="hero-social-link" aria-label="Email" style="width: 48px; height: 48px; border-radius: 50%; background: var(--bg-card); border: 1px solid var(--border); display: flex; align-items: center; justify-content: center; color: var(--text-primary); font-size: 1.2rem; text-decoration: none; transition: var(--transition); box-shadow: 0 0 15px rgba(6, 214, 160, 0.15);">
+                        <i class="fas fa-envelope"></i>
+                    </a>
+                    <a href="{{ about.github|default:'https://github.com/ranjandeepsahu04' }}" target="_blank" rel="noopener noreferrer" class="hero-social-link" aria-label="GitHub" style="width: 48px; height: 48px; border-radius: 50%; background: var(--bg-card); border: 1px solid var(--border); display: flex; align-items: center; justify-content: center; color: var(--text-primary); font-size: 1.2rem; text-decoration: none; transition: var(--transition); box-shadow: 0 0 15px rgba(6, 214, 160, 0.15);">
+                        <i class="fab fa-github"></i>
+                    </a>
+                    <a href="{{ about.linkedin|default:'https://www.linkedin.com/in/ranjandeepsahu04/' }}" target="_blank" rel="noopener noreferrer" class="hero-social-link" aria-label="LinkedIn" style="width: 48px; height: 48px; border-radius: 50%; background: var(--bg-card); border: 1px solid var(--border); display: flex; align-items: center; justify-content: center; color: var(--text-primary); font-size: 1.2rem; text-decoration: none; transition: var(--transition); box-shadow: 0 0 15px rgba(6, 214, 160, 0.15);">
+                        <i class="fab fa-linkedin-in"></i>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Right: Decorative Code Window -->
+            <div class="hero-visual">
+                <div class="code-window">
+                    <div class="code-window-bar">
+                        <span class="code-dot red"></span>
+                        <span class="code-dot yellow"></span>
+                        <span class="code-dot green"></span>
+                        <span class="code-window-title">portfolio.py</span>
+                    </div>
+                    <div class="code-body">
+                        <div class="code-line"><span class="ln">1</span><span class="cm"># 👋 Hello, World!</span></div>
+                        <div class="code-line"><span class="ln">2</span></div>
+                        <div class="code-line"><span class="ln">3</span><span class="kw">class </span><span class="fn">Developer</span><span class="pl">:</span></div>
+                        <div class="code-line"><span class="ln">4</span>&nbsp;&nbsp;&nbsp;&nbsp;<span class="at">name</span> <span class="pl">=</span> <span class="st">"{{ about.name|default:'Ranjandeep' }}"</span></div>
+                        <div class="code-line"><span class="ln">5</span>&nbsp;&nbsp;&nbsp;&nbsp;<span class="at">role</span> <span class="pl">=</span> <span class="st">"Data Scientist"</span></div>
+                        <div class="code-line"><span class="ln">6</span>&nbsp;&nbsp;&nbsp;&nbsp;<span class="at">stack</span> <span class="pl">=</span> <span class="pl">[</span><span class="st">"Python"</span><span class="pl">,</span> <span class="st">"Django"</span><span class="pl">]</span></div>
+                        <div class="code-line"><span class="ln">7</span></div>
+                        <div class="code-line"><span class="ln">8</span>&nbsp;&nbsp;&nbsp;&nbsp;<span class="kw">def </span><span class="fn">build</span><span class="pl">(</span><span class="at">self</span><span class="pl">, </span><span class="at">idea</span><span class="pl">):</span></div>
+                        <div class="code-line"><span class="ln">9</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="kw">return </span><span class="fn">magic</span><span class="pl">(</span><span class="at">idea</span><span class="pl">)</span></div>
+                        <div class="code-line"><span class="ln">10</span></div>
+                        <div class="code-line"><span class="ln">11</span><span class="cm"># Running...</span></div>
+                        <div class="code-cursor-line"><span class="ln">12</span><span class="pl">me</span> <span class="pl">=</span> <span class="fn">Developer</span><span class="pl">()</span><span class="code-typing-cursor"></span></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- About Section -->
+<section class="section" id="about">
+    <div class="container">
+        <div class="section-header reveal">
+            <h2 class="section-title">About <span style="color: var(--primary-light);">Me</span></h2>
+            <p class="section-subtitle" style="max-width: 600px;">{% if about and about.philosophy %}{{ about.philosophy }}{% else %}Passionate about creating innovative solutions through code and constantly learning new technologies.{% endif %}</p>
+        </div>
+
+        <div class="about-grid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 2rem;">
+            <!-- Left: Journey -->
+            <div class="about-card reveal" style="background: var(--bg-card); padding: 2.2rem; border-radius: var(--border-radius); border: 1px solid var(--border); box-shadow: var(--shadow); transition: var(--transition);">
+                <h3 style="color: var(--primary-light); font-family: 'Space Grotesk', sans-serif; font-size: 1.5rem; margin-bottom: 1.2rem;">My Journey</h3>
+                <p style="color: var(--text-secondary); font-size: 1rem; line-height: 1.8; margin-bottom: 2rem;">
+                    {% if about and about.bio %}
+                        {{ about.bio|linebreaksbr }}
+                    {% else %}
+                        I'm a dedicated developer with a strong passion for technology and innovation. I focus on building a solid foundation in software development and crafting meaningful applications.
+                    {% endif %}
+                </p>
+                <div style="display: flex; flex-wrap: wrap; gap: 1.5rem; color: var(--text-primary); font-size: 0.9rem; font-weight: 500; margin-top: 1.5rem;">
+                    <span style="display: flex; align-items: center;"><i class="fas fa-map-marker-alt" style="color: var(--accent); margin-right: 0.6rem; font-size: 1.1rem;"></i>{{ about.location|default:"Baleswar, Odisha, India" }}</span>
+                    <span style="display: flex; align-items: center;"><i class="fas fa-phone" style="color: var(--accent); margin-right: 0.6rem; font-size: 1.1rem;"></i>{{ about.phone|default:"+91 9348145818" }}</span>
+                    <span style="display: flex; align-items: center;"><i class="fas fa-calendar-check" style="color: var(--primary-light); margin-right: 0.6rem; font-size: 1.1rem;"></i>Available for opportunities</span>
+                </div>
+            </div>
+
+            <!-- Right: Stats Grid -->
+            <div class="about-stats-grid reveal" style="display: grid; grid-template-columns: 1fr 1fr; gap: 1.2rem;">
+                <a href="#projects" class="stat-card" style="text-decoration: none; background: var(--bg-card); padding: 1.8rem 1rem; border-radius: var(--border-radius); border: 1px solid var(--border); box-shadow: var(--shadow); text-align: center; display: flex; flex-direction: column; justify-content: center; transition: var(--transition); cursor: pointer;">
+                    <div class="stat-number" id="stat-projects" style="font-size: 3.2rem; font-weight: 700; color: var(--primary-light); font-family: 'Space Grotesk', sans-serif; line-height: 1; margin-bottom: 0.5rem;">0+</div>
+                    <div class="stat-label" style="color: var(--text-secondary); font-size: 0.95rem; font-weight: 500;">Projects</div>
+                </a>
+                <a href="#certificates" class="stat-card" style="text-decoration: none; background: var(--bg-card); padding: 1.8rem 1rem; border-radius: var(--border-radius); border: 1px solid var(--border); box-shadow: var(--shadow); text-align: center; display: flex; flex-direction: column; justify-content: center; transition: var(--transition); cursor: pointer;">
+                    <div class="stat-number" id="stat-certs" style="font-size: 3.2rem; font-weight: 700; color: var(--primary-light); font-family: 'Space Grotesk', sans-serif; line-height: 1; margin-bottom: 0.5rem;">0+</div>
+                    <div class="stat-label" style="color: var(--text-secondary); font-size: 0.95rem; font-weight: 500;">Certificates</div>
+                </a>
+                <a href="#skills" class="stat-card" style="text-decoration: none; background: var(--bg-card); padding: 1.8rem 1rem; border-radius: var(--border-radius); border: 1px solid var(--border); box-shadow: var(--shadow); text-align: center; display: flex; flex-direction: column; justify-content: center; transition: var(--transition); cursor: pointer;">
+                    <div class="stat-number" id="stat-skills" style="font-size: 3.2rem; font-weight: 700; color: var(--primary-light); font-family: 'Space Grotesk', sans-serif; line-height: 1; margin-bottom: 0.5rem;">0+</div>
+                    <div class="stat-label" style="color: var(--text-secondary); font-size: 0.95rem; font-weight: 500;">Skills</div>
+                </a>
+                {% if about and about.unique_facts %}
+                <div class="stat-card" style="background: var(--bg-card); padding: 1.8rem 1.5rem; border-radius: var(--border-radius); border: 1px solid var(--border); box-shadow: var(--shadow); display: flex; flex-direction: column; justify-content: center; transition: var(--transition);">
+                    <div style="color: var(--accent); font-weight: 600; margin-bottom: 0.8rem; font-size: 0.95rem; text-transform: uppercase; letter-spacing: 1px;">Quick Fact</div>
+                    <div style="color: var(--text-primary); font-size: 1rem; line-height: 1.6;">{{ about.unique_facts|truncatechars:90 }}</div>
+                </div>
+                {% else %}
+                <div class="stat-card" style="background: var(--bg-card); padding: 1.8rem 1rem; border-radius: var(--border-radius); border: 1px solid var(--border); box-shadow: var(--shadow); display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; transition: var(--transition);">
+                    <i class="fas fa-rocket" style="font-size: 2.5rem; color: var(--accent); margin-bottom: 1rem; opacity: 0.9;"></i>
+                    <div style="color: var(--text-secondary); font-size: 1rem; font-weight: 500;">Always Building</div>
+                </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Projects Section -->
+<section class="section section-alt" id="projects">
+    <div class="container">
+        <div class="section-header reveal">
+            <span class="section-label">Portfolio</span>
+            <h2 class="section-title">Featured Projects</h2>
+            <p class="section-subtitle">A curated selection of my best work — from data science pipelines to full-stack
+                web applications.</p>
+        </div>
+
+        <div class="projects-grid">
+            {% for project in projects %}
+            <div class="project-card reveal">
+                <div class="project-image">
+                    {% if project.cover_image %}
+                    <img src="{{ project.cover_image.url }}" alt="{{ project.title }}" loading="lazy">
+                    {% else %}
+                    <img src="https://images.unsplash.com/photo-1555066931-4365d14bab8c?w=600&h=400&fit=crop&auto=format"
+                        alt="{{ project.title }}" loading="lazy">
+                    {% endif %}
+
+                    <div class="project-overlay">
+                        {% if project.live_url %}
+                        <a href="{{ project.live_url }}" class="project-link" target="_blank" rel="noopener noreferrer"
+                            title="Live Demo">
+                            <i class="fas fa-external-link-alt"></i>
+                        </a>
+                        {% endif %}
+                        {% if project.github_url %}
+                        <a href="{{ project.github_url }}" class="project-link" target="_blank"
+                            rel="noopener noreferrer" title="Source Code">
+                            <i class="fab fa-github"></i>
+                        </a>
+                        {% endif %}
+                    </div>
+
+                    <span class="project-status-badge">{{ project.get_status_display }}</span>
+                </div>
+
+                <div class="project-content">
+                    <h3>{{ project.title }}</h3>
+                    <div class="tech-tags">
+                        {% for tech in project.technologies_list %}
+                        <span class="tech-tag">{{ tech }}</span>
+                        {% endfor %}
+                    </div>
+                    <p class="project-description">{{ project.description|truncatechars:110 }}</p>
+                </div>
+            </div>
+            {% empty %}
+            <div class="empty-state reveal">
+                <i class="fas fa-folder-open"></i>
+                {% if request.user.is_superuser %}
+                <p>No projects yet — add some via the <a href="/admin/" style="color: var(--primary-light);">admin
+                        panel</a>!</p>
+                {% else %}
+                <p>No projects added yet. Check back soon!</p>
+                {% endif %}
+            </div>
+            {% endfor %}
+        </div>
+
+        <div class="view-all-wrap reveal">
+            <a href="#" class="btn btn-outline" id="view-all-projects">
+                <i class="fas fa-th-large"></i> View All Projects
+            </a>
+        </div>
+    </div>
+</section>
+
+<!-- Skills Section -->
+<section class="section" id="skills">
+    <div class="container">
+        <div class="section-header reveal">
+            <span class="section-label">Expertise</span>
+            <h2 class="section-title">My Skills</h2>
+            <p class="section-subtitle">Technologies and tools I work with, developed through hands-on projects and
+                continuous learning.</p>
+        </div>
+
+        <div class="skills-container">
+            {% for category in skill_categories %}
+            <div class="skill-category reveal">
+                <div style="display: flex; align-items: center; gap: 1rem; margin-bottom: 1.5rem;">
+                    <div style="width: 45px; height: 45px; background: rgba(99, 102, 241, 0.15); border-radius: 12px; display: flex; align-items: center; justify-content: center; color: #818cf8; font-size: 1.25rem; border: 1px solid rgba(99, 102, 241, 0.2);">
+                        <i class="{{ category.icon_class }}"></i>
+                    </div>
+                    <h3 style="color: #818cf8; margin: 0; font-size: 1.15rem; font-family: 'Space Grotesk', sans-serif;">{{ category.name }}</h3>
+                </div>
+                <div class="skill-items">
+                    {% for skill in category.skills.all %}
+                    <div class="skill-item">
+                        <div class="skill-info">
+                            <span>
+                                {% if skill.icon_class %}
+                                <i
+                                    class="{% if 'fab ' in skill.icon_class or 'fas ' in skill.icon_class %}{{ skill.icon_class }}{% else %}fas fa-{{ skill.icon_class }}{% endif %}"></i>
+                                {% else %}
+                                <i class="fas fa-circle-dot"></i>
+                                {% endif %}
+                                {{ skill.name }}
+                            </span>
+                            <span>{{ skill.proficiency }}%</span>
+                        </div>
+                        <div class="skill-bar">
+                            <div class="skill-progress" data-width="{{ skill.proficiency }}"></div>
+                        </div>
+                    </div>
+                    {% endfor %}
+                </div>
+            </div>
+            {% empty %}
+            <div class="empty-state reveal" style="grid-column: 1/-1;">
+                <i class="fas fa-tools"></i>
+                {% if request.user.is_superuser %}
+                <p>No skills yet — add some via the <a href="/admin/" style="color: var(--primary-light);">admin
+                        panel</a>!</p>
+                {% else %}
+                <p>No skills added yet. Check back soon!</p>
+                {% endif %}
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<!-- Certificates Section -->
+<section class="section section-alt" id="certificates">
+    <div class="container">
+        <div class="section-header reveal">
+            <span class="section-label">Credentials</span>
+            <h2 class="section-title">Certificates</h2>
+            <p class="section-subtitle">Professional certifications and courses that validate my expertise.</p>
+        </div>
+
+        <div class="certificates-grid">
+            {% for cert in certificates %}
+            <div class="certificate-card reveal">
+                <!-- Front -->
+                <div class="cert-front" {% if cert.certificate_image %}style="background: linear-gradient(rgba(18, 18, 26, 0.85), rgba(18, 18, 26, 0.95)), url('{{ cert.certificate_image.url }}') center/cover no-repeat;"{% endif %}>
+                    <div class="certificate-icon">
+                        <i class="fas fa-certificate"></i>
+                    </div>
+                    <h3>{{ cert.title }}</h3>
+                    <p class="certificate-issuer">{{ cert.issuer }}</p>
+                    <p class="certificate-date"><i class="fas fa-calendar-alt" style="margin-right:5px; opacity:0.6;"></i>{{ cert.date_obtained|date:"F Y" }}</p>
+                    {% if cert.credential_url %}
+                    <a href="{{ cert.credential_url }}" class="certificate-link" target="_blank" rel="noopener noreferrer">
+                        Verify <i class="fas fa-external-link-alt"></i>
+                    </a>
+                    {% endif %}
+                </div>
+                <!-- Back -->
+                <div class="cert-back">
+                    <div class="certificate-icon" style="margin:0;">
+                        <i class="fas fa-medal"></i>
+                    </div>
+                    <p class="cert-back-title">{{ cert.title }}</p>
+                    <p class="cert-back-issuer">{{ cert.issuer }}</p>
+                    <p class="cert-back-date"><i class="fas fa-calendar-alt" style="margin-right:4px;"></i>{{ cert.date_obtained|date:"F Y" }}</p>
+                    {% if cert.credential_url %}
+                    <a href="{{ cert.credential_url }}" class="certificate-link" target="_blank" rel="noopener noreferrer" style="margin-top:0.25rem;">
+                        View Certificate <i class="fas fa-external-link-alt"></i>
+                    </a>
+                    {% endif %}
+                </div>
+            </div>
+            {% empty %}
+            <div class="empty-state reveal" style="grid-column: 1/-1;">
+                <i class="fas fa-award"></i>
+                {% if request.user.is_superuser %}
+                <p>No certificates yet — add some via the <a href="/admin/" style="color: var(--primary-light);">admin
+                        panel</a>!</p>
+                {% else %}
+                <p>No certificates added yet. Check back soon!</p>
+                {% endif %}
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+
+
+<!-- Achievements Section -->
+{% if achievements %}
+<section class="section section-alt" id="achievements">
+    <div class="container">
+        <div class="section-header reveal">
+            <span class="section-label">Recognition</span>
+            <h2 class="section-title">Achievements</h2>
+        </div>
+
+        <div class="certificates-grid">
+            {% for achievement in achievements %}
+            <div class="certificate-card reveal">
+                <div class="certificate-icon">
+                    <i class="fas {{ achievement.icon_class }}"></i>
+                </div>
+                <h3>{{ achievement.title }}</h3>
+                <p style="color:var(--text-secondary);font-size:0.9rem;margin-bottom:0.5rem;line-height:1.6;">{{
+                    achievement.description }}</p>
+                <p class="certificate-date">{{ achievement.year }}</p>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+{% endif %}
+
+<!-- Contact Section -->
+<section class="section" id="contact">
+    <div class="container">
+        <div class="section-header reveal">
+            <span class="section-label">Let's Talk</span>
+            <h2 class="section-title">Get In Touch</h2>
+            <p class="section-subtitle">Have a project in mind or want to collaborate? I'd love to hear from you.</p>
+        </div>
+
+        <div class="contact-container">
+            <div class="contact-info reveal">
+                <h3>Contact Info</h3>
+                <p>Feel free to reach out through any of these channels. I usually respond within 24 hours.</p>
+
+                {% if about.phone %}
+                <div class="contact-item">
+                    <i class="fas fa-phone"></i>
+                    <div>
+                        <h4>Phone</h4>
+                        <a href="tel:{{ about.phone }}">{{ about.phone }}</a>
+                    </div>
+                </div>
+                {% endif %}
+
+                {% if about.location %}
+                <div class="contact-item">
+                    <i class="fas fa-map-marker-alt"></i>
+                    <div>
+                        <h4>Location</h4>
+                        <p>{{ about.location }}</p>
+                    </div>
+                </div>
+                {% endif %}
+
+                <!-- Always show GitHub Link -->
+                <div class="contact-item">
+                    <i class="fab fa-github"></i>
+                    <div>
+                        <h4>GitHub</h4>
+                        <a href="{{ about.github|default:'https://github.com/ranjandeepsahu04' }}" target="_blank"
+                            rel="noopener noreferrer">
+                            {% if about.github %}
+                            {{ about.github|cut:"https://"|cut:"www."|truncatechars:35 }}
+                            {% else %}
+                            github.com/ranjandeepsahu04
+                            {% endif %}
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Always show LinkedIn Link -->
+                <div class="contact-item">
+                    <i class="fab fa-linkedin-in"></i>
+                    <div>
+                        <h4>LinkedIn</h4>
+                        <a href="{{ about.linkedin|default:'https://www.linkedin.com/in/ranjandeepsahu04/' }}"
+                            target="_blank" rel="noopener noreferrer">
+                            {% if about.linkedin %}
+                            {{ about.linkedin|cut:"https://"|cut:"www."|truncatechars:35 }}
+                            {% else %}
+                            linkedin.com/in/ranjandeepsahu04
+                            {% endif %}
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <form class="contact-form reveal" id="contactForm" method="post">
+                {% csrf_token %}
+                <div class="form-group">
+                    <label class="form-label" for="contact-name">Your Name</label>
+                    <input type="text" class="form-control" id="contact-name" name="name" placeholder="Ranjandeep Sahu"
+                        required>
+                </div>
+                <div class="form-group">
+                    <label class="form-label" for="contact-email">Email Address</label>
+                    <input type="email" class="form-control" id="contact-email" name="email"
+                        placeholder="you@example.com" required>
+                </div>
+                <div class="form-group">
+                    <label class="form-label" for="contact-subject">Subject</label>
+                    <input type="text" class="form-control" id="contact-subject" name="subject"
+                        placeholder="Project Collaboration" required>
+                </div>
+                <div class="form-group">
+                    <label class="form-label" for="contact-message">Message</label>
+                    <textarea class="form-control" id="contact-message" name="message" rows="5"
+                        placeholder="Tell me about your project or idea..." required></textarea>
+                </div>
+                <button type="submit" class="btn btn-primary" id="submit-contact">
+                    <i class="fas fa-paper-plane"></i> Send Message
+                </button>
+            </form>
+        </div>
+    </div>
+</section>
+
+<!-- Social links data for JS -->
+{% if about %}
+<div style="display: none;" aria-hidden="true">
+    <span id="github-url">{{ about.github }}</span>
+    <span id="linkedin-url">{{ about.linkedin }}</span>
+</div>
+{% endif %}
+
+<!-- Stat counts for hero -->
+<div style="display: none;" aria-hidden="true">
+    <span id="total-projects">{{ projects.count }}</span>
+    <span id="total-certs">{{ certificates.count }}</span>
+</div>
+{% endblock %}

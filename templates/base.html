@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+{% load static %}
+<html lang="en" data-theme="dark" id="htmlRoot">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- Prevent theme flash: apply saved theme before CSS renders -->
+    <script>
+        (function () {
+            var t = localStorage.getItem('portfolio-theme');
+            if (t) document.getElementById('htmlRoot').setAttribute('data-theme', t);
+        })();
+    </script>
+
+    <!-- Dynamic Title -->
+    <title>{% block title %}My Portfolio{% endblock %}</title>
+
+    <!-- Meta Tags for SEO -->
+    <meta name="description"
+        content="{% block meta_description %}Professional portfolio showcasing work, skills, and achievements of {{ about.name|default:'Ranjandeep Sahu' }} — Data Scientist & Django Developer{% endblock %}">
+    <meta name="keywords"
+        content="portfolio, developer, data scientist, django, python, web development, Ranjandeep Sahu">
+    <meta name="author" content="{{ about.name|default:'Ranjandeep Sahu' }}">
+
+    <!-- Open Graph -->
+    <meta property="og:title" content="{{ about.name|default:'Ranjandeep Sahu' }} — Portfolio">
+    <meta property="og:description" content="{{ about.title|default:'Data Scientist & Django Learner' }}">
+    <meta property="og:type" content="website">
+
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&family=Space+Grotesk:wght@400;500;600;700&display=swap"
+        rel="stylesheet">
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+
+    {% block extra_css %}{% endblock %}
+</head>
+
+<body>
+    <!-- Scroll Progress Bar -->
+    <div id="scrollProgress"></div>
+    <!-- Cursor Glow -->
+    <div id="cursorGlow"></div>
+
+    <!-- Navigation -->
+    <nav class="navbar" id="navbar">
+        <div class="container">
+            <div class="nav-container">
+                <a href="/" class="logo">
+                    {{ about.name|default:"RS" }}
+                </a>
+
+                <ul class="nav-menu" id="navMenu">
+                    <li><a href="#home" class="nav-link">Home</a></li>
+                    <li><a href="#about" class="nav-link">About</a></li>
+                    <li><a href="#projects" class="nav-link">Projects</a></li>
+                    <li><a href="#skills" class="nav-link">Skills</a></li>
+                    <li><a href="#certificates" class="nav-link">Certificates</a></li>
+                    <li><a href="#contact" class="nav-link">Contact</a></li>
+                </ul>
+
+                <div class="nav-actions">
+                    <!-- Auth / Admin Links -->
+                    {% if request.user.is_superuser %}
+                    <div style="display: flex; gap: 0.5rem;">
+                        <a href="/admin/" class="btn btn-outline"
+                            style="padding: 0.4rem 1rem; font-size: 0.85rem; border-color: var(--primary);">Dashboard</a>
+                        <form method="post" action="{% url 'logout' %}?next=/" style="margin: 0;">
+                            {% csrf_token %}
+                            <button type="submit" class="btn btn-outline"
+                                style="padding: 0.4rem 1rem; font-size: 0.85rem; border-color: #ef4444; color: #ef4444;">Logout</button>
+                        </form>
+                    </div>
+                    {% else %}
+                    <a href="{% url 'login' %}?next=/" class="btn btn-outline"
+                        style="padding: 0.4rem 1rem; font-size: 0.85rem;">Admin Login</a>
+                    {% endif %}
+
+                    <!-- Theme Toggle -->
+                    <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme" title="Switch theme">
+                        <span class="theme-icon" id="themeIconMoon">🌙</span>
+                        <div class="toggle-track">
+                            <div class="toggle-thumb"></div>
+                        </div>
+                        <span class="theme-icon" id="themeIconSun">☀️</span>
+                    </button>
+
+                    <div class="hamburger" id="hamburger">
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main>
+        <!-- Messages -->
+        {% if messages %}
+        <div class="messages-container">
+            {% for message in messages %}
+            <div class="alert alert-{{ message.tags }}">
+                <span>{{ message }}</span>
+                <button class="close-alert">&times;</button>
+            </div>
+            {% endfor %}
+        </div>
+        {% endif %}
+
+        {% block content %}
+        {% endblock %}
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-info">
+                    <h3>{{ about.name|default:"Ranjandeep Sahu" }}</h3>
+                    <p>Building intelligent data solutions and beautiful web experiences with Python, Django, and modern
+                        technologies.</p>
+                </div>
+
+                <div class="footer-links">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="#home">Home</a></li>
+                        <li><a href="#projects">Projects</a></li>
+                        <li><a href="#skills">Skills</a></li>
+                        <li><a href="#certificates">Certificates</a></li>
+                        <li><a href="#contact">Contact</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-social">
+                    <h4>Connect</h4>
+                    <div class="social-icons">
+                        <!-- Always show GitHub Link -->
+                        <a href="{{ about.github|default:'https://github.com/ranjandeepsahu04' }}" target="_blank"
+                            rel="noopener noreferrer" aria-label="GitHub">
+                            <i class="fab fa-github"></i>
+                        </a>
+                        <!-- Always show LinkedIn Link -->
+                        <a href="{{ about.linkedin|default:'https://www.linkedin.com/in/ranjandeepsahu04/' }}"
+                            target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
+                            <i class="fab fa-linkedin-in"></i>
+                        </a>
+                        <a href="mailto:{{ about.email|default:'sdeepranjan13@gmail.com' }}" aria-label="Email">
+                            <i class="fas fa-envelope"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p>&copy; {% now "Y" %} {{ about.name|default:"Ranjandeep Sahu" }}. All rights reserved.</p>
+                <p>Crafted with ❤️ using Django &middot;
+                    {% if request.user.is_superuser %}
+                    <a href="/admin/" style="color:var(--text-secondary);text-decoration:none;">Admin Dashboard</a>
+                    {% else %}
+                    <a href="{% url 'login' %}?next=/" style="color:var(--text-secondary);text-decoration:none;">Admin
+                        Login</a>
+                    {% endif %}
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Back to Top Button -->
+    <button class="back-to-top" id="backToTop" aria-label="Back to top">
+        <i class="fas fa-arrow-up"></i>
+    </button>
+
+    <!-- Custom JS -->
+    <script src="{% static 'js/main.js' %}"></script>
+
+    {% block extra_js %}{% endblock %}
+</body>
+
+</html>
